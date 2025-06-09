@@ -1,0 +1,17 @@
+{
+    "Network Join Mode": "OTAA",
+    "ABP": {
+        "DEVADDR": "",
+        "APPSKEY": "",
+        "NWKSKEY": ""
+    },
+    "OTAA": {
+        "DEVEUI": "47E9b1B92FC3947F",
+        "APPKEY": "94E44A5A0D273C46E27D5805C6B6CDEF"
+    },
+    "Class": "A",
+    "Band": 9,
+    "Data Rate": 2,
+    "Adaptive Rate": 1,
+    "Interval": 120
+}

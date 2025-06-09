@@ -1,0 +1,17 @@
+=================== X ===================
+Raw data:  aRMS: 0.0244, aPeak: 0.2700, vRMS: 2.5137, vPeak: 4.3889
+IIR:       aRMS: 0.0244, aPeak: 0.2667, vRMS: 0.8291, vPeak: 1.9812
+BW:        aRMS: 0.0244, aPeak: 0.2666, vRMS: 0.7502, vPeak: 1.6741
+A peak = 0.27000
+
+=================== Y ===================
+Raw data : aRMS: 0.1544, aPeak: 0.6550, vRMS: 2.2946, vPeak: 4.6771
+IIR:       aRMS: 0.1544, aPeak: 0.6561, vRMS: 0.8840, vPeak: 2.4233
+BW:        aRMS: 0.1544, aPeak: 0.6562, vRMS: 0.8351, vPeak: 2.4320
+A peak = 0.65500
+
+=================== Z ===================
+Raw data:  aRMS: 0.8099, aPeak: 2.2210, vRMS: 6.4458, vPeak: 16.8296
+IIR:       aRMS: 0.8099, aPeak: 2.2132, vRMS: 4.1952, vPeak: 14.4570
+BW:        aRMS: 0.8099, aPeak: 2.2127, vRMS: 4.1693, vPeak: 14.4024
+A peak = 2.22100
