@@ -54,7 +54,8 @@ void Config::getAcceleration()
 
         ssid                    = preferences.getString("ssid");
         password                = preferences.getString("password");
-        String _id              = preferences.getString("device_id");
+        String _device_id       = preferences.getString("device_id");
+        String _client_id       = preferences.getString("client_id");
         String _broker          = preferences.getString("broker_ip");
         String _user            = preferences.getString("user");
         String _passw           = preferences.getString("passw");
@@ -69,9 +70,9 @@ void Config::getAcceleration()
             return false;
         }
 
-        if (_id.isEmpty() || _broker.isEmpty())
+        if (_device_id.isEmpty() || _broker.isEmpty() || _client_id.isEmpty())
         {
-            DEBUG_SERIAL("Missing device ID or broker IP!");
+            DEBUG_SERIAL("Missing Device ID or Client ID or Broker IP!");
             return false;
         }
 
@@ -81,12 +82,14 @@ void Config::getAcceleration()
             return false;
         }
 
-        snprintf(deviceID, sizeof(deviceID), "%s", _id.c_str());
+        snprintf(deviceID, sizeof(deviceID), "%s", _device_id.c_str());
+        snprintf(clientID, sizeof(clientID), "%s", _client_id.c_str());
         snprintf(broker, sizeof(broker), "%s", _broker.c_str());
         snprintf(user, sizeof(user), "%s", _user.c_str());
         snprintf(passw, sizeof(passw), "%s", _passw.c_str());
 
         DEBUG_SERIAL("Device ID: %s", deviceID);
+        DEBUG_SERIAL("Client ID: %s", clientID);
         DEBUG_SERIAL("Server: %s - Port: %d", broker, MQTT_PORT);
         DEBUG_SERIAL("Authen: %s", _authen.c_str());
         DEBUG_SERIAL("User: %s", user);
@@ -104,6 +107,7 @@ void Config::getAcceleration()
         preferences.begin("storage", false);
 
         preferences.putString("device_id", deviceID);
+        preferences.putString("client_id", clientID);
         preferences.putString("broker_ip", broker);
         preferences.putString("user", user);
         preferences.putString("passw", passw);

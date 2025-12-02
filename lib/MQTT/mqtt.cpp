@@ -91,7 +91,8 @@ void MQTTClient::publishRawData(DataInfor *info)
 
     // Publish message
     char topic[64];
-    snprintf(topic, sizeof(topic), "incoming/data/%s/values", SvConfig.deviceID);
+    snprintf(topic, sizeof(topic), MQTT_TOPIC, SvConfig.clientID);
+
     if (client.publish(topic, payload, true))
     {
         DEBUG_SERIAL("Raw data published successfully!");
@@ -132,7 +133,6 @@ void MQTTClient::reconnect()
         }
     }
 }
-
 
 void MQTTClient::connect()
 {

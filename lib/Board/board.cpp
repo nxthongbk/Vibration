@@ -200,30 +200,3 @@ esp_sleep_wakeup_cause_t get_wakeup_reason()
             return ESP_SLEEP_WAKEUP_UNDEFINED;
     }
 }
-
-///////////////////////////////// SPECIAL FUNCTIONS ////////////////////////////////
-// uint16_t get_battery()
-// {
-//     esp_adc_cal_characteristics_t adc_chars;
-
-//     adc1_config_width(ADC_WIDTH_BIT_12);
-//     adc1_config_channel_atten(ADC1_CHANNEL_0, ADC_ATTEN_DB_12);
-//     esp_adc_cal_characterize(ADC_UNIT_1, ADC_ATTEN_DB_12, ADC_WIDTH_BIT_12, DEFAULT_VREF, &adc_chars);
-
-//     uint32_t adc_reading = 0;
-//     const int num_samples = 100;
-
-//     for (int i = 0; i < num_samples; i++)
-//     {
-//         adc_reading += adc1_get_raw(ADC1_CHANNEL_0);
-//     }
-//     adc_reading /= num_samples;
-//     DEBUG_SERIAL("ADC value : %u", adc_reading);
-
-//     uint32_t voltage = esp_adc_cal_raw_to_voltage(adc_reading, &adc_chars);
-//     DEBUG_SERIAL("Measure value : %u mV", voltage);
-//     uint16_t vbat = (uint16_t)((VBAT_BATVOLT_R1 + VBAT_BATVOLT_R2) / VBAT_BATVOLT_R2 * (float)voltage);
-//     DEBUG_SERIAL("Real value: %u mV", vbat);
-
-//     return vbat;
-// }

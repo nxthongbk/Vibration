@@ -34,6 +34,7 @@ public:
 
     // mqtt
     char deviceID[21] = {0};
+    char clientID[51] = {0};
     char broker[65] = {0};
     char user[21] = {0};
     char passw[21] = {0};

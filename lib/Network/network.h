@@ -20,6 +20,7 @@ public:
     static void startAPCallback(WiFiManager *wm);
 
     WiFiManagerParameter *custom_device_id = nullptr;
+    WiFiManagerParameter *custom_client_id = nullptr;
     WiFiManagerParameter *custom_broker = nullptr;
     WiFiManagerParameter *custom_user = nullptr;
     WiFiManagerParameter *custom_pw = nullptr;

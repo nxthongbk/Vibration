@@ -9,11 +9,7 @@
 #include <PubSubClient.h>
 
 #define MQTT_PORT   1883
-
-// const IPAddress Server(11, 11, 7, 171);
-// const IPAddress Server(20, 247, 220, 82);
-
-// #define TOPIC       "v1/devices/31bdb5d0-fe7f-44a5-b985-e97341de02d8/telemetry"
+#define MQTT_TOPIC  "v1/devices/%s/telemetry"
 
 class MQTTClient
 {

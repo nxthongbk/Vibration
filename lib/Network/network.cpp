@@ -10,6 +10,7 @@ const String ap_ssid = String(AP_NAME) + "-" + String(WIFI_getChipId(), HEX);
 Network::Network() {};
 Network::~Network() {
     delete custom_device_id;
+    delete custom_client_id;
     delete custom_broker;
     delete custom_user;
     delete custom_pw;
@@ -69,18 +70,12 @@ void Network::configuration()
     snprintf(buffer, sizeof(buffer), "%u", SvConfig.intervalSend);
 
     if (custom_device_id == nullptr) custom_device_id = new WiFiManagerParameter("deviceID", "DEVICE ID", SvConfig.deviceID, 20);
+    if (custom_client_id == nullptr) custom_client_id = new WiFiManagerParameter("clientID", "CLIENT ID", SvConfig.clientID, 50);
     if (custom_broker == nullptr) custom_broker = new WiFiManagerParameter("broker", "BROKER", SvConfig.broker, 64);
     if (custom_user == nullptr) custom_user = new WiFiManagerParameter("user", "USER", SvConfig.user, 20);
     if (custom_pw == nullptr) custom_pw = new WiFiManagerParameter("passw", "PASSWORD", SvConfig.passw, 20);
     if (custom_interval == nullptr) custom_interval = new WiFiManagerParameter("interval", "INTERVAL(s)", buffer, 6);
     if (custom_authen == nullptr) custom_authen = new WiFiManagerParameter("authen", "AUTHEN(yes/no)", SvConfig.authen ? "yes" : "no", 3);
-
-    //     const char *authSelect = "<label for='authen'>AUTHENTICATION</label>\
-    //     <select id='authen' name='authen'>\
-    //     <option value='yes'>yes</option>\
-    //     <option value='no' selected>no</option>\
-    //     </select><br/>"
-    //     "<input type='hidden' name='authen' id='authen' value='%s'>";
 
     wm.addParameter(custom_device_id);
     wm.addParameter(custom_broker);
@@ -88,6 +83,7 @@ void Network::configuration()
     wm.addParameter(custom_authen);
     wm.addParameter(custom_user);
     wm.addParameter(custom_pw);
+    wm.addParameter(custom_client_id);
 
     WiFi.mode(WIFI_AP_STA);
 
@@ -133,6 +129,7 @@ void saveParamCallback()
 {
     DEBUG_SERIAL("Save param callback");
     snprintf(SvConfig.deviceID, sizeof(SvConfig.deviceID), "%s", SvNetwork.custom_device_id->getValue());
+    snprintf(SvConfig.clientID, sizeof(SvConfig.clientID), "%s", SvNetwork.custom_client_id->getValue());
     snprintf(SvConfig.broker, sizeof(SvConfig.broker), "%s", SvNetwork.custom_broker->getValue());
     snprintf(SvConfig.user, sizeof(SvConfig.user), "%s", SvNetwork.custom_user->getValue());
     snprintf(SvConfig.passw, sizeof(SvConfig.passw), "%s", SvNetwork.custom_pw->getValue());

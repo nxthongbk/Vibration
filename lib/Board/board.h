@@ -86,8 +86,6 @@ esp_sleep_wakeup_cause_t get_wakeup_reason();
 
 void enter_deep_sleep(int sleep_time = -1);
 
-// uint16_t get_battery();
-
 inline void my_delay_ms(long mSeconds)
 {
     vTaskDelay(mSeconds / portTICK_RATE_MS);
